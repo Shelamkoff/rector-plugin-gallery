@@ -22,6 +22,8 @@ declare const _default: {
     'plugin.gallery.slot': string;
     'plugin.gallery.layout': string;
     'plugin.gallery.settings': string;
+    'plugin.gallery.settingsTitle': string;
+    'plugin.gallery.closeSettings': string;
     'plugin.gallery.loadingSettings': string;
     'plugin.gallery.settingsLoadError': string;
     'plugin.gallery.lightbox': string;
