@@ -3,8 +3,8 @@ import { insertTrustedHtml } from '@shelamkoff/rector-model/shared/sanitize/sani
 import { GALLERY_LAYOUTS } from '@shelamkoff/rector-model/shared/blockOptions.js'
 import { CSS } from './css.js'
 
-/** @import { GalleryData } from '../../shared/blockSchemas/gallery.js' */
-/** @import { SettingsPanelContext } from '../../plugin-kit/types.js' */
+/** @import { GalleryData } from '@shelamkoff/rector-model/shared/blockSchemas/gallery.js' */
+/** @import { SettingsPanelContext } from '@shelamkoff/rector-model/plugin-kit/types' */
 /** @typedef {{signal?:AbortSignal}} GallerySettingsOptions */
 
 /** @param {string} key @param {string} fallback */

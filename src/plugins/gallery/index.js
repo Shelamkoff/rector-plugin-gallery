@@ -19,9 +19,9 @@ import { retainControlFocus } from '../shared/retainControlFocus.js'
 import { beginMediaTask, cancelMediaTasks, finishMediaTask } from '../shared/cancelMediaTasks.js'
 import { createSettingsDrawer } from '../shared/settingsDrawer.js'
 
-/** @import { BlockPluginRuntime, BlockPluginRuntimeContext, ConversionCapability, DataTask, PasteCapability, SettingsPanelContext } from '../../plugin-kit/types.js' */
-/** @import { GalleryData } from '../../shared/blockSchemas/gallery.js' */
-/** @import { GalleryImage, GalleryData as GalleryInput } from '../../shared/blockDataTypes.js' */
+/** @import { BlockPluginRuntime, BlockPluginRuntimeContext, ConversionCapability, DataTask, PasteCapability, SettingsPanelContext } from '@shelamkoff/rector-model/plugin-kit/types' */
+/** @import { GalleryData } from '@shelamkoff/rector-model/shared/blockSchemas/gallery.js' */
+/** @import { GalleryImage, GalleryData as GalleryInput } from '@shelamkoff/rector-model/shared/blockDataTypes.js' */
 
 const editorStyles=new URL('./gallery.css?no-inline', import.meta.url).href
 const sourceEditorStyles=new URL('../shared/sourceEditor.css?no-inline', import.meta.url).href
@@ -73,7 +73,7 @@ function loadGallerySettings(context,options={}){
 /**
  * Create an immutable Gallery block definition with stable image identities and optional upload/source actions.
  * @param {{uploadFile?:UploadFn,actions?:SourceAction[],injectStyles?:boolean,css?:string}} [config]
- * @returns {import('../../plugin-kit/types').BlockPluginDefinition<any>}
+ * @returns {import('@shelamkoff/rector-model/plugin-kit/types').BlockPluginDefinition<any>}
  */
 export function createGalleryPlugin(config={}){
   if(!config||typeof config!=='object'||Array.isArray(config))throw new TypeError('Gallery configuration must be an object')
