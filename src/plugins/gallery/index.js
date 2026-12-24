@@ -598,7 +598,11 @@ export function createGalleryPlugin(config={}){
               clear.title=runtimeContext.t('deleteAll','Delete all')
               clear.setAttribute('aria-label',clear.title)
               insertTrustedHtml(clear,'afterbegin',ICON_TRASH)
-              clear.addEventListener('click',()=>{cancelMediaTasks(tasks,syncLoading);retainControlFocus(wrapper,()=>context.updateData(current=>({...current,images:[]})))},{signal:viewController.signal})
+              clear.addEventListener('click',()=>{
+                closeFileInputs(context.signal)
+                cancelMediaTasks(tasks,syncLoading)
+                retainControlFocus(wrapper,()=>context.updateData(current=>({...current,images:[]})))
+              },{signal:viewController.signal})
               mainView.appendChild(clear)
               for(const action of snapshot.actions){
                 const button=document.createElement('button')

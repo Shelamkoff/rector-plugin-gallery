@@ -117,14 +117,14 @@ export function renderGallerySettings(context, { signal } = {}){
     root.appendChild(line(context.t(galleryLabel('optAutoplay','Autoplay interval, ms')),input(
       data.options.autoplayInterval?String(data.options.autoplayInterval):'',
       (value,element)=>{
-        const numeric=Number(value)
+        const numeric=Math.floor(Number(value))
         if(String(value).trim()&&(!Number.isFinite(numeric)||numeric<=0)){
           element.value=data.options.autoplayInterval?String(data.options.autoplayInterval):''
           return
         }
         commit(current=>{
           const options={...current.options}
-          if(String(value).trim())options.autoplayInterval=Math.floor(numeric)
+          if(String(value).trim())options.autoplayInterval=numeric
           else delete options.autoplayInterval
           return {...current,options}
         })
