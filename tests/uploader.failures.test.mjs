@@ -230,3 +230,15 @@ test('GalleryUploader never publishes an empty remote batch and remains usable',
   assert.equal(calls.length, 4)
   assert.deepEqual(delivered, [[{ url: '/valid.png', caption: '' }]])
 })
+
+test('GalleryUploader skips an unreadable result and still publishes the other images once', async () => {
+  const { readers, document, file, controller } = controlledFileReader()
+  const batches = []
+  const pending = new GalleryUploader({}).handle([file, file], images => batches.push(images), controller.signal, document)
+  readers[1].complete('data:image/png;base64,Ag==')
+  Object.defineProperty(readers[0], 'result', { get() { throw new Error('unreadable file') } })
+  const outcome = await observeCompletion(pending, () => readers[0].onload())
+  assert.deepEqual(outcome, { status: 'fulfilled', rejection: undefined, eventError: undefined })
+  assert.deepEqual(batches, [[{ url: 'data:image/png;base64,Ag==', caption: '' }]])
+  assert.equal(getEventListeners(controller.signal, 'abort').length, 0)
+})

@@ -5,7 +5,6 @@
   "license": "MIT",
   "files": [
     "src",
-    "!src/plugins/shared/positionPluginPanel.js",
     "LICENSE",
     "NOTICE",
     "THIRD_PARTY_LICENSES.txt"
@@ -34,7 +33,7 @@
   },
   "dependencies": {
     "@shelamkoff/masonry": "^2.0.0",
-    "@shelamkoff/rector-model": "2.0.2"
+    "@shelamkoff/rector-model": "2.1.0"
   },
   "devDependencies": {
     "@shelamkoff/rector-core": "2.0.2",

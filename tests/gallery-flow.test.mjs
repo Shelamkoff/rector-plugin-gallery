@@ -209,6 +209,38 @@ test('overflow moves exchange the intended photos, retire stale drags and preser
   assert.deepEqual(saved(), initial)
 })
 
+test('Delete all retires a pending library without losing the completed batch on undo', async t => {
+  const requests = []
+  const { root, click, editor, saved } = gallery(t, 6, {
+    actions: [{
+      label: 'Library',
+      handler: ({ signal }) => new Promise(resolve => requests.push({ signal, resolve })),
+    }],
+  })
+  const before = saved()
+  for (let i = 0; i < 2; i++) {
+    click('Add')
+    click('Library')
+  }
+  requests[1].resolve([{ url: '/ready.jpg', alt: 'Seventh photo' }])
+  await settle()
+  const withBatch = saved()
+  assert.equal(withBatch.images.length, 7)
+  assert.equal(root.querySelector('.oe-gallery__overflow img').alt, 'Seventh photo')
+  assert.equal(root.classList.contains('oe-gallery--loading'), true)
+
+  root.querySelector('[aria-label="Delete all"]').click()
+  assert.equal(requests[0].signal.aborted, true)
+  assert.equal(root.classList.contains('oe-gallery--loading'), false)
+  assert.equal(editor.undo(), true)
+  requests[0].resolve([{ url: '/late.jpg' }])
+  await settle()
+  assert.deepEqual(saved(), withBatch)
+  assert.equal(editor.undo(), true)
+  assert.deepEqual(saved(), before)
+  assert.equal(editor.canUndo, false)
+})
+
 test('Delete all also revokes the outstanding image picker', async t => {
   const uploads = []
   const { window, root, editor, click, saved } = gallery(t, 2, {

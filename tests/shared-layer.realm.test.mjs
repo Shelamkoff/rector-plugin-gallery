@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { createPluginLayer } from '../src/plugins/shared/layer.js'
+import { createPluginLayer } from '@shelamkoff/rector-model/plugins/shared/layer.js'
 
 test('plugin layer accepts a block from the owner element realm', () => {
   const attributes = new Map()
